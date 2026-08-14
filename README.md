@@ -1,13 +1,14 @@
 # Salon 717 — Homepage Redesign (Squarespace Custom Code)
 
-Custom-coded homepage for [salon717.com](https://www.salon717.com), built to the Redesign PRD's
-layout, copy, and interactions with a **monochrome black/white editorial palette** (the client's
-preferred vibe from the current site) — Fraunces + Hanken Grotesk, warm paper white + near-black ink,
-and the full 8-section narrative (promise → proof of work → services → team → story → reviews → book).
+Custom-coded homepage for [salon717.com](https://www.salon717.com) that finally **matches the
+interior pages** (Our Team / Services / Bridal & Event): black + cream editorial with terracotta,
+letterspaced caps serif section headers with terracotta rules, numbered cards, the green/gold
+7·1·7 panel, the Instagram band, and the Get in Touch form — while keeping the homepage's own
+signature moves the client loves (highlight-marker text, the hand-drawn circle around "you belong
+here," the curved divider, the plants-forward hero).
 
-> Note: CSS token *names* (`--pine`, `--brass`, `--clay`…) are kept from the PRD so the code maps
-> to the spec, but their *values* are monochrome. The PRD's original botanical palette lives in git
-> history (commit `aa1d4cd`) if the client ever wants to compare.
+Sections: hero → promise → the work (+ before/after slider) → what we do (numbered cards) →
+team quote + portraits → 7·1·7 → Instagram → reviews → get in touch → final CTA → footer.
 
 ## What's in this repo
 
@@ -48,13 +49,12 @@ Every image is a labeled, palette-toned placeholder. Each placeholder `<img>` ha
 
 | `data-swap` | Slot | Ideal size |
 |---|---|---|
-| `hero` | Full-bleed hero — editorial, warm-lit shot of a stylist mid-work | 2400×1500 |
-| `work-blonde` / `work-brunette` / `work-creative` | Signature results row | ~1200×1500 (portrait) |
+| `hero` | Full-bleed hero — the current plant-filled interior photo works great | 2400×1500 |
+| `work-blonde` / `work-brunette` | Signature results (current balayage/brunette shots work) | ~1200×1500 |
+| **`work-bridal`** | **Staggered collage slot — drop one of the new bridal pics here** | 1200×1600 |
 | `ba-before` / `ba-after` | Before/after slider — **matched angle & lighting** | 1600×1000 each |
-| `svc-cuts` / `svc-color` / `svc-extensions` | Service cards | 900×675 |
-| **`svc-bridal`** | **Bridal card — drop one of the new bridal pics here** | 900×675 |
-| `artist-blanca` / `artist-colin` / `artist-sedona` / `artist-kalyn` | Team teaser portraits | 800×1000 (4:5) |
-| `story-texture` | Plants/interior detail beside the 717 story | 900×1125 |
+| `team-photo` | Team feature — the "Team Bride" shot from the current homepage | 1000×1250 |
+| `artist-kellie` / `artist-blanca` / `artist-colin` / `artist-sedona` | Team teaser portraits (reuse the team-page headshots) | 800×1000 (4:5) |
 
 The rest of the new bridal photo set is destined for the `/bridal` page (next build phase, per PRD §5.4).
 
@@ -64,14 +64,16 @@ The rest of the new bridal photo set is destined for the `/bridal` page (next bu
   (first name + neighborhood) and the live Google rating/count. Do not launch with placeholders.
 - **Email:** footer shows `hello@salon717.com` — swap to `salon.717@yahoo.com` if the branded
   address isn't set up yet (marked with a comment in the code).
-- **Nav/footer routes:** links point at the PRD's final sitemap (`/services`, `/portfolio`,
-  `/bridal`, `/team`, `/contact`). `/portfolio`, `/bridal`, and `/contact` don't exist yet —
-  they're the next build phases. Until then, either build stub pages or temporarily point
-  Services → `/pricing` and Team → `/our-team`.
+- **Get in Touch form (§9):** the form is a styled demo — it shows a confirmation locally but
+  submits nowhere. Before launch, either swap the section for the site's existing Squarespace
+  "Get in Touch" form block, or wire the `<form>` to a form service. Do not launch it unwired.
+- **Nav/footer routes:** links point at `/services`, `/portfolio`, `/bridal`, `/team`, `/contact`.
+  Adjust to the site's actual page slugs (e.g. `/pricing`, `/our-team`, the existing Bridal & Event
+  page) if they differ — they're plain hrefs at the top and bottom of the code block.
 
 ## Design system quick reference
 
-- **Palette (monochrome):** paper `#F8F7F5` · charcoal `#1B1A18` · true black `#0C0B0A` · ink `#141312` · graphite accent `#57534E` · silver `#B5B0A8` · light gray `#ECEAE6`
+- **Palette (matched to live site):** black `#100F0E` · cream `#F2ECDD` · warm white `#FBF9F4` · terracotta `#C2683F` (deep `#A9552F`, soft `#D08A62`) · pine green `#2E4737` · gold `#C2A14A`
 - **Type:** Fraunces (display, 600/500) · Hanken Grotesk (text, 400/500/600); 64/48/32/24px scale desktop
 - **Motion:** 500ms fade-up scroll reveals, 200ms hover transitions, 12s hero Ken Burns — all disabled under `prefers-reduced-motion`
 - **A11y:** WCAG AA contrast pairs, skip link, keyboard-operable before/after slider (arrow keys), 44px touch targets, semantic landmarks
