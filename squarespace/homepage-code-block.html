@@ -1,0 +1,862 @@
+<!-- ============================================================
+  SALON 717 — HOMEPAGE (custom code)
+  Paste this entire file into ONE Code Block on the Home page.
+  Requires: header-injection.html installed in
+  Settings → Advanced → Code Injection → HEADER (fonts + reset).
+
+  IMAGE SWAPS: every placeholder <img> has data-swap="…".
+  Replace its src with your uploaded Squarespace image URL and
+  delete the data-ph attributes. See README.md for the full map.
+============================================================ -->
+<div class="s717" id="s717-top">
+
+<style>
+/* ==========================================================
+   SALON 717 DESIGN SYSTEM — scoped under .s717
+   ========================================================== */
+.s717{
+  --porcelain:#F6F1EA;
+  --pine:#23342B;
+  --pine-deep:#182420;
+  --ink:#1C1A17;
+  --brass:#A9793C;
+  --brass-soft:#C69A5E;
+  --clay:#C9A48B;
+  --stone:#E7DFD4;
+  --sand:#D8CCBB;
+  --taupe:#7E7263;
+  --sage:#4E7A5E;
+  --rust:#A8452E;
+  --white-text:#F6F1EA;
+
+  --font-display:"Fraunces","Canela",Georgia,"Times New Roman",serif;
+  --font-text:"Hanken Grotesk","Söhne","Helvetica Neue",Arial,sans-serif;
+
+  --container:1280px;
+  --pad-x:32px;
+  --sec-y:96px;
+
+  font-family:var(--font-text);
+  font-size:18px;
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--porcelain);
+  -webkit-font-smoothing:antialiased;
+  display:block;
+}
+.s717 *,.s717 *::before,.s717 *::after{box-sizing:border-box;margin:0;padding:0;}
+.s717 img{display:block;max-width:100%;height:auto;}
+.s717 a{color:inherit;text-decoration:none;}
+.s717 button{font:inherit;background:none;border:0;cursor:pointer;color:inherit;}
+
+/* ---------- type scale ---------- */
+.s717 .h1,.s717 .h2,.s717 .h3,.s717 .h4{font-family:var(--font-display);font-weight:600;color:var(--ink);}
+.s717 .h1{font-size:64px;line-height:1.05;letter-spacing:-0.01em;}
+.s717 .h2{font-size:48px;line-height:1.1;letter-spacing:-0.01em;}
+.s717 .h3{font-size:32px;line-height:1.15;font-weight:500;}
+.s717 .h4{font-size:24px;line-height:1.2;font-weight:500;}
+.s717 .eyebrow{
+  font-family:var(--font-text);font-weight:600;font-size:14px;line-height:1.3;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--brass);
+  display:block;margin-bottom:16px;
+}
+.s717 .body-lg{font-size:20px;line-height:1.6;}
+.s717 .small{font-size:15px;line-height:1.5;color:var(--taupe);}
+.s717 .caption{font-family:var(--font-text);font-weight:500;font-size:13px;line-height:1.4;letter-spacing:0.04em;text-transform:uppercase;color:var(--taupe);}
+
+/* ---------- layout ---------- */
+.s717 .wrap{max-width:var(--container);margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x);}
+.s717 .section{padding-top:var(--sec-y);padding-bottom:var(--sec-y);}
+
+/* ---------- buttons ---------- */
+.s717 .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--font-text);font-weight:600;font-size:16px;letter-spacing:0.02em;
+  padding:16px 32px;border-radius:2px;border:1px solid transparent;
+  transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease;
+  min-height:44px;
+}
+.s717 .btn:active{transform:translateY(1px);}
+.s717 .btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+.s717 .btn--primary{background:var(--pine);color:var(--white-text);}
+.s717 .btn--primary:hover{background:var(--pine-deep);}
+.s717 .btn--outline{border-color:var(--pine);color:var(--pine);background:transparent;}
+.s717 .btn--outline:hover{background:var(--pine);color:var(--white-text);}
+.s717 .btn--photo{background:var(--porcelain);color:var(--ink);}
+.s717 .btn--photo:hover{background:var(--brass-soft);}
+
+/* text links with brass underline draw */
+.s717 .tlink{
+  font-weight:600;font-size:17px;color:var(--ink);
+  background-image:linear-gradient(var(--brass),var(--brass));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;
+  transition:background-size 200ms ease;padding-bottom:3px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.s717 .tlink .arr{transition:transform 200ms ease;color:var(--brass);}
+.s717 .tlink:hover{background-size:100% 2px;}
+.s717 .tlink:hover .arr{transform:translateX(4px);}
+.s717 .tlink:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+/* ---------- skip link ---------- */
+.s717 .skip{
+  position:fixed;top:-100px;left:16px;z-index:300;background:var(--pine);color:var(--white-text);
+  padding:12px 20px;border-radius:2px;transition:top 150ms ease;
+}
+.s717 .skip:focus{top:16px;}
+
+/* ==========================================================
+   NAV — transparent over hero → solid porcelain on scroll
+   ========================================================== */
+.s717 .nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  transition:background-color 200ms ease,box-shadow 200ms ease;
+  background:transparent;
+}
+.s717 .nav .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  height:80px;max-width:1440px;
+}
+.s717 .nav__logo{
+  font-family:var(--font-display);font-weight:600;font-size:24px;letter-spacing:0.02em;
+  color:var(--white-text);transition:color 200ms ease;white-space:nowrap;
+}
+.s717 .nav__logo .sev{color:var(--brass-soft);}
+.s717 .nav__links{display:flex;align-items:center;gap:36px;list-style:none;}
+.s717 .nav__links a:not(.btn){
+  font-weight:500;font-size:16px;color:var(--white-text);
+  background-image:linear-gradient(var(--brass),var(--brass));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;
+  transition:background-size 200ms ease,color 200ms ease;padding-bottom:4px;
+}
+.s717 .nav__links a:not(.btn):hover{background-size:100% 2px;}
+.s717 .nav__links a:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+.s717 .nav__links .btn{padding:12px 26px;font-size:15px;}
+.s717 .nav.is-scrolled{
+  background:var(--porcelain);
+  box-shadow:0 1px 0 var(--sand);
+}
+.s717 .nav.is-scrolled .nav__logo,
+.s717 .nav.is-scrolled .nav__links a:not(.btn){color:var(--ink);}
+.s717 .nav.is-scrolled .nav__logo .sev{color:var(--brass);}
+
+/* hamburger */
+.s717 .nav__burger{display:none;width:44px;height:44px;position:relative;z-index:220;}
+.s717 .nav__burger span{
+  position:absolute;left:10px;right:10px;height:2px;background:var(--white-text);
+  transition:transform 250ms ease,opacity 200ms ease,background-color 200ms ease;
+}
+.s717 .nav__burger span:nth-child(1){top:15px;}
+.s717 .nav__burger span:nth-child(2){top:21px;}
+.s717 .nav__burger span:nth-child(3){top:27px;}
+.s717 .nav.is-scrolled .nav__burger span{background:var(--ink);}
+.s717.menu-open .nav__burger span{background:var(--white-text);}
+.s717.menu-open .nav__burger span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.s717.menu-open .nav__burger span:nth-child(2){opacity:0;}
+.s717.menu-open .nav__burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* mobile overlay menu */
+.s717 .menu{
+  position:fixed;inset:0;z-index:210;background:var(--pine);
+  display:flex;flex-direction:column;justify-content:center;padding:96px 32px 48px;
+  opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 250ms ease;
+}
+.s717.menu-open .menu{opacity:1;visibility:visible;}
+.s717 .menu ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.s717 .menu a:not(.btn){
+  font-family:var(--font-display);font-weight:500;font-size:40px;line-height:1.3;
+  color:var(--white-text);display:inline-block;padding:6px 0;
+}
+.s717 .menu a:not(.btn):hover{color:var(--brass-soft);}
+.s717 .menu__actions{margin-top:48px;display:flex;flex-direction:column;gap:16px;}
+.s717 .menu__actions .btn--photo{width:100%;}
+.s717 .menu__call{color:var(--white-text);font-weight:500;text-align:center;letter-spacing:0.02em;}
+.s717 .menu__call:hover{color:var(--brass-soft);}
+
+/* ==========================================================
+   §1 HERO
+   ========================================================== */
+.s717 .hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;align-items:flex-end;overflow:hidden;background:var(--pine-deep);
+}
+.s717 .hero__media{position:absolute;inset:0;}
+.s717 .hero__media img{width:100%;height:100%;object-fit:cover;}
+.s717 .hero__scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(24,36,32,0.78) 0%,rgba(24,36,32,0.45) 34%,rgba(24,36,32,0) 68%);
+}
+.s717 .hero__inner{
+  position:relative;width:100%;max-width:1440px;margin:0 auto;
+  padding:0 var(--pad-x) 96px;
+}
+.s717 .hero__content{max-width:720px;}
+.s717 .hero .eyebrow{color:var(--brass-soft);}
+.s717 .hero .h1{color:var(--white-text);margin-bottom:24px;}
+.s717 .hero__sub{color:var(--white-text);max-width:600px;margin-bottom:40px;opacity:0.94;}
+.s717 .hero__ctas{display:flex;gap:16px;flex-wrap:wrap;}
+@media (prefers-reduced-motion:no-preference){
+  .s717 .hero__media img{animation:s717-kenburns 12s ease-out forwards;}
+  @keyframes s717-kenburns{from{transform:scale(1);}to{transform:scale(1.06);}}
+}
+
+/* ==========================================================
+   §2 PROMISE
+   ========================================================== */
+.s717 .promise{text-align:center;}
+.s717 .promise__inner{max-width:720px;margin:0 auto;}
+.s717 .promise .h2{margin-bottom:24px;}
+.s717 .promise .body-lg{color:var(--ink);}
+.s717 .promise__rule{
+  width:64px;height:1px;background:var(--brass);margin:0 auto 32px;
+}
+
+/* ==========================================================
+   §3 SIGNATURE WORK
+   ========================================================== */
+.s717 .work__head{max-width:720px;margin-bottom:48px;}
+.s717 .work .h2{margin-bottom:20px;}
+.s717 .work__body{margin-bottom:24px;max-width:640px;}
+.s717 .work__row{
+  display:grid;grid-template-columns:1.15fr 0.9fr 1fr;gap:24px;
+  align-items:start;max-width:1440px;margin:64px auto 0;padding:0 var(--pad-x);
+}
+.s717 .work__tile{overflow:hidden;position:relative;}
+.s717 .work__tile img{width:100%;object-fit:cover;transition:transform 200ms ease;}
+.s717 .work__tile:nth-child(1) img{aspect-ratio:4/5;}
+.s717 .work__tile:nth-child(2) img{aspect-ratio:3/4;margin-top:48px;}
+.s717 .work__tile:nth-child(3) img{aspect-ratio:4/5.4;}
+.s717 .work__tile:hover img{transform:scale(1.03);}
+.s717 .work__tag{
+  position:absolute;left:0;bottom:0;right:0;
+  background:rgba(24,36,32,0.82);color:var(--white-text);
+  font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  padding:10px 16px;
+  transform:translateY(100%);transition:transform 200ms ease;
+}
+.s717 .work__tile:hover .work__tag{transform:translateY(0);}
+.s717 .work__tag em{font-style:normal;color:var(--brass-soft);}
+
+/* before / after slider */
+.s717 .ba{max-width:960px;margin:64px auto 0;}
+.s717 .ba__frame{
+  position:relative;overflow:hidden;aspect-ratio:16/10;
+  --pos:50%;
+}
+.s717 .ba__frame img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.s717 .ba__after{clip-path:inset(0 0 0 var(--pos));}
+.s717 .ba__divider{
+  position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;
+  background:var(--porcelain);pointer-events:none;
+}
+.s717 .ba__grip{
+  position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;
+  background:var(--brass);border:2px solid var(--porcelain);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--porcelain);font-size:14px;letter-spacing:-1px;
+  pointer-events:none;
+}
+.s717 .ba__range{
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;
+}
+.s717 .ba__frame:has(.ba__range:focus-visible){outline:2px solid var(--brass);outline-offset:2px;}
+.s717 .ba__label{
+  position:absolute;top:16px;font-size:12px;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--white-text);
+  background:rgba(24,36,32,0.72);padding:6px 12px;pointer-events:none;
+}
+.s717 .ba__label--before{left:16px;}
+.s717 .ba__label--after{right:16px;}
+.s717 .ba__note{margin-top:16px;text-align:center;}
+
+/* ==========================================================
+   §4 WHAT WE DO
+   ========================================================== */
+.s717 .services{background:var(--stone);}
+.s717 .services__head{text-align:center;max-width:720px;margin:0 auto 64px;}
+.s717 .services .h2{margin-bottom:0;}
+.s717 .services__grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:56px;
+}
+.s717 .svc{
+  background:var(--porcelain);border-top:1px solid var(--sand);
+  display:flex;flex-direction:column;
+  transition:transform 200ms ease;
+}
+.s717 .svc:hover{transform:translateY(-4px);}
+.s717 .svc__img{overflow:hidden;}
+.s717 .svc__img img{aspect-ratio:4/3;width:100%;object-fit:cover;transition:transform 200ms ease;}
+.s717 .svc:hover .svc__img img{transform:scale(1.03);}
+.s717 .svc__body{padding:28px 24px 32px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.s717 .svc__body .h4{color:var(--ink);}
+.s717 .svc__body p{font-size:16px;line-height:1.55;color:var(--ink);flex:1;}
+.s717 .svc__body .tlink{font-size:15px;}
+.s717 .services__cta{text-align:center;}
+
+/* ==========================================================
+   §5 TEAM TEASER
+   ========================================================== */
+.s717 .team__head{max-width:720px;margin-bottom:56px;}
+.s717 .team .h2{margin-bottom:20px;}
+.s717 .team__body{margin-bottom:24px;max-width:620px;}
+.s717 .team__row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  max-width:1440px;margin:0 auto;padding:0 var(--pad-x);
+}
+.s717 .artist{position:relative;overflow:hidden;}
+.s717 .artist img{aspect-ratio:4/5;width:100%;object-fit:cover;transition:transform 200ms ease;filter:saturate(0.95);}
+.s717 .artist:hover img{transform:scale(1.03);}
+.s717 .artist__name{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:48px 20px 18px;
+  background:linear-gradient(to top,rgba(24,36,32,0.75),rgba(24,36,32,0));
+  color:var(--white-text);
+}
+.s717 .artist__name .h4{color:var(--white-text);margin-bottom:2px;}
+.s717 .artist__name span{font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--brass-soft);font-weight:500;}
+.s717 .team__cta{text-align:center;margin-top:56px;}
+
+/* ==========================================================
+   §6 THE 717 STORY
+   ========================================================== */
+.s717 .story{background:var(--stone);}
+.s717 .story__grid{
+  display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center;
+}
+.s717 .story__media img{aspect-ratio:4/5;width:100%;object-fit:cover;}
+.s717 .story .h2{margin-bottom:24px;}
+.s717 .story__body{max-width:560px;}
+.s717 .story__numerals{
+  font-family:var(--font-display);font-weight:400;font-size:120px;line-height:1;
+  color:var(--brass);opacity:0.35;margin-bottom:8px;letter-spacing:0.06em;
+}
+
+/* ==========================================================
+   §7 REVIEWS
+   ========================================================== */
+.s717 .reviews{background:var(--pine);color:var(--white-text);}
+.s717 .reviews__head{text-align:center;max-width:820px;margin:0 auto 64px;}
+.s717 .reviews .h2{color:var(--white-text);}
+.s717 .reviews__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.s717 .review{
+  background:var(--pine-deep);padding:40px 32px;
+  display:flex;flex-direction:column;gap:20px;
+  border-top:1px solid rgba(169,121,60,0.45);
+}
+.s717 .review__stars{color:var(--brass-soft);letter-spacing:4px;font-size:16px;}
+.s717 .review__quote{
+  font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1.4;
+  color:var(--white-text);flex:1;
+}
+.s717 .review__who{font-size:14px;letter-spacing:0.06em;text-transform:uppercase;color:var(--clay);font-weight:500;}
+.s717 .reviews__badge{
+  margin-top:48px;text-align:center;font-size:15px;color:var(--clay);letter-spacing:0.04em;
+}
+.s717 .reviews__badge strong{color:var(--brass-soft);font-weight:600;}
+
+/* ==========================================================
+   §8 FINAL CTA
+   ========================================================== */
+.s717 .close{text-align:center;}
+.s717 .close .h2{margin-bottom:20px;}
+.s717 .close__hours{margin-bottom:36px;color:var(--ink);}
+.s717 .close .caption{margin-top:24px;display:block;}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.s717 .footer{background:var(--pine);color:var(--white-text);padding-top:96px;}
+.s717 .footer__grid{
+  display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:64px;padding-bottom:72px;
+}
+.s717 .footer__logo{
+  font-family:var(--font-display);font-weight:600;font-size:28px;color:var(--white-text);
+  margin-bottom:16px;display:inline-block;
+}
+.s717 .footer__logo .sev{color:var(--brass-soft);}
+.s717 .footer__tag{font-size:16px;color:var(--clay);margin-bottom:24px;max-width:280px;}
+.s717 .footer__social{display:flex;gap:20px;}
+.s717 .footer__social a{
+  font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--white-text);
+  background-image:linear-gradient(var(--brass),var(--brass));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;
+  transition:background-size 200ms ease;padding-bottom:3px;
+}
+.s717 .footer__social a:hover{background-size:100% 2px;}
+.s717 .footer h5{
+  font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--brass-soft);margin-bottom:24px;
+}
+.s717 .footer ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.s717 .footer ul a{
+  color:var(--white-text);font-size:16px;
+  background-image:linear-gradient(var(--brass),var(--brass));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;
+  transition:background-size 200ms ease;padding-bottom:2px;
+}
+.s717 .footer ul a:hover{background-size:100% 2px;}
+.s717 .footer address{font-style:normal;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5;}
+.s717 .footer address a{color:var(--white-text);}
+.s717 .footer address a:hover{color:var(--brass-soft);}
+.s717 .footer__hours{color:var(--clay);font-size:15px;line-height:1.7;}
+.s717 .footer__bar{
+  border-top:1px solid rgba(169,121,60,0.4);
+  padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-size:14px;color:var(--clay);
+}
+.s717 .footer__bar em{font-style:normal;font-family:var(--font-display);color:var(--white-text);font-size:15px;}
+
+/* ==========================================================
+   STICKY MOBILE BOOK BAR
+   ========================================================== */
+.s717 .bookbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:190;
+  display:none;gap:12px;padding:12px 16px;
+  background:var(--porcelain);box-shadow:0 -1px 0 var(--sand);
+}
+.s717 .bookbar .btn--primary{flex:1;}
+.s717 .bookbar__call{
+  width:52px;min-height:44px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--pine);border-radius:2px;color:var(--pine);
+}
+.s717 .bookbar__call svg{width:20px;height:20px;}
+
+/* ==========================================================
+   SCROLL REVEALS
+   ========================================================== */
+@media (prefers-reduced-motion:no-preference){
+  .s717 .rv{opacity:0;transform:translateY(16px);transition:opacity 500ms ease-out,transform 500ms ease-out;transition-delay:var(--rvd,0ms);}
+  .s717 .rv.in{opacity:1;transform:none;}
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+@media (max-width:1023px){
+  .s717 .services__grid{grid-template-columns:repeat(2,1fr);}
+  .s717 .team__row{grid-template-columns:repeat(2,1fr);}
+  .s717 .work__row{grid-template-columns:repeat(2,1fr);}
+  .s717 .work__tile:nth-child(3){grid-column:1 / -1;}
+  .s717 .work__tile:nth-child(3) img{aspect-ratio:16/9;}
+  .s717 .story__grid{gap:48px;}
+  .s717 .footer__grid{grid-template-columns:1fr 1fr;gap:48px;}
+}
+@media (max-width:767px){
+  .s717{font-size:17px;--sec-y:64px;--pad-x:20px;}
+  .s717 .h1{font-size:40px;}
+  .s717 .h2{font-size:32px;}
+  .s717 .h3{font-size:24px;}
+  .s717 .h4{font-size:20px;}
+  .s717 .body-lg{font-size:18px;}
+  .s717 .nav__links{display:none;}
+  .s717 .nav__burger{display:block;}
+  .s717 .hero__inner{padding-bottom:112px;}
+  .s717 .hero__ctas{flex-direction:column;align-items:stretch;}
+  .s717 .work__row{grid-template-columns:1fr;}
+  .s717 .work__tile:nth-child(2) img{margin-top:0;}
+  .s717 .work__tile img{aspect-ratio:4/5 !important;}
+  .s717 .ba__frame{aspect-ratio:4/5;}
+  .s717 .services__grid{grid-template-columns:1fr;}
+  .s717 .team__row{grid-template-columns:1fr;}
+  .s717 .story__grid{grid-template-columns:1fr;}
+  .s717 .story__media{order:-1;}
+  .s717 .reviews__grid{grid-template-columns:1fr;}
+  .s717 .footer__grid{grid-template-columns:1fr;gap:40px;text-align:center;}
+  .s717 .footer__tag{margin-left:auto;margin-right:auto;}
+  .s717 .footer__social{justify-content:center;}
+  .s717 .footer__bar{flex-direction:column;text-align:center;padding-bottom:104px;}
+  .s717 .bookbar{display:flex;}
+}
+</style>
+
+<a class="skip" href="#s717-main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="s717-nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="nav__logo" href="/">SALON <span class="sev">717</span></a>
+    <ul class="nav__links">
+      <li><a href="/services">Services</a></li>
+      <li><a href="/portfolio">Portfolio</a></li>
+      <li><a href="/bridal">Bridal</a></li>
+      <li><a href="/team">Team</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a class="btn btn--primary" href="https://salon717.glossgenius.com" target="_blank" rel="noopener">Book</a></li>
+    </ul>
+    <button class="nav__burger" id="s717-burger" aria-expanded="false" aria-controls="s717-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- mobile overlay menu -->
+<div class="menu" id="s717-menu" aria-hidden="true">
+  <ul>
+    <li><a href="/services">Services</a></li>
+    <li><a href="/portfolio">Portfolio</a></li>
+    <li><a href="/bridal">Bridal</a></li>
+    <li><a href="/team">Team</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+  <div class="menu__actions">
+    <a class="btn btn--photo" href="https://salon717.glossgenius.com" target="_blank" rel="noopener">Book your appointment</a>
+    <a class="menu__call" href="tel:7176172360">Call 717-617-2360</a>
+  </div>
+</div>
+
+<main id="s717-main">
+
+<!-- ================= §1 HERO ================= -->
+<header class="hero">
+  <div class="hero__media">
+    <img data-ph data-swap="hero" data-label="HERO — editorial salon shot" data-w="2400" data-h="1500" data-tone="pine"
+         alt="A stylist at work with a client in soft window light at Salon 717, plants in the background"
+         fetchpriority="high">
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__content">
+      <span class="eyebrow">Lancaster &middot; Since 2013</span>
+      <h1 class="h1">Rooted in Lancaster.<br>Elevated by love.</h1>
+      <p class="hero__sub body-lg">A hair studio where real skill meets soul. Cuts, color, extensions, and bridal — done honestly, made beautiful. Come as you are. Leave better than you came.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="https://salon717.glossgenius.com" target="_blank" rel="noopener">Book your appointment</a>
+        <a class="btn btn--photo" href="/portfolio">See our work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= §2 PROMISE ================= -->
+<section class="section promise">
+  <div class="wrap">
+    <div class="promise__inner rv">
+      <div class="promise__rule" aria-hidden="true"></div>
+      <h2 class="h2">You don&rsquo;t just get your hair done here.</h2>
+      <p class="body-lg" style="margin-top:24px;">Salon 717 was built by Kellie on one truth: when you feel seen, you leave better. Not just better hair &mdash; better in your skin. The space, the playlist, the plants, the light &mdash; none of it is an accident. Whether you&rsquo;ve been in our chair for ten years or you&rsquo;re nervous about the big chop, you belong here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §3 SIGNATURE WORK ================= -->
+<section class="section work">
+  <div class="wrap">
+    <div class="work__head rv">
+      <span class="eyebrow">The Work</span>
+      <h2 class="h2">Color that looks like it grew that way.</h2>
+      <p class="work__body">Balayage, dimensional blonding, corrective color, extensions &mdash; the high-craft work Lancaster drives across town for. We&rsquo;ll tell you honestly what&rsquo;s possible, then we&rsquo;ll make it beautiful.</p>
+      <a class="tlink" href="/portfolio">View the portfolio <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+  <div class="work__row">
+    <figure class="work__tile rv" style="--rvd:0ms">
+      <img data-ph data-swap="work-blonde" data-label="RESULT — dimensional blonde" data-w="1200" data-h="1500" data-tone="clay"
+           alt="Dimensional blonde balayage result" loading="lazy">
+      <figcaption class="work__tag">Balayage &middot; <em>dimensional blonde</em></figcaption>
+    </figure>
+    <figure class="work__tile rv" style="--rvd:60ms">
+      <img data-ph data-swap="work-brunette" data-label="RESULT — rich brunette" data-w="1200" data-h="1600" data-tone="taupe"
+           alt="Rich dimensional brunette color result" loading="lazy">
+      <figcaption class="work__tag">Color &middot; <em>rich brunette</em></figcaption>
+    </figure>
+    <figure class="work__tile rv" style="--rvd:120ms">
+      <img data-ph data-swap="work-creative" data-label="RESULT — creative color" data-w="1200" data-h="1620" data-tone="brass"
+           alt="Editorial creative color result" loading="lazy">
+      <figcaption class="work__tag">Editorial &middot; <em>creative color</em></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="ba rv">
+      <div class="ba__frame" id="s717-ba">
+        <img class="ba__before" data-ph data-swap="ba-before" data-label="BEFORE" data-w="1600" data-h="1000" data-tone="taupe"
+             alt="Before: hair prior to full blonding transformation" loading="lazy">
+        <img class="ba__after" data-ph data-swap="ba-after" data-label="AFTER" data-w="1600" data-h="1000" data-tone="clay"
+             alt="After: finished full bleach and tone blonding transformation" loading="lazy">
+        <span class="ba__label ba__label--before" aria-hidden="true">Before</span>
+        <span class="ba__label ba__label--after" aria-hidden="true">After</span>
+        <div class="ba__divider" aria-hidden="true"></div>
+        <div class="ba__grip" aria-hidden="true">&#8596;</div>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1"
+               aria-label="Before and after comparison slider — arrow keys move the divider">
+      </div>
+      <p class="ba__note small">Drag to compare &mdash; a full bleach &amp; tone, protected by bond-building every step.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §4 WHAT WE DO ================= -->
+<section class="section services">
+  <div class="wrap">
+    <div class="services__head rv">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="h2">Done honestly. Made beautiful.</h2>
+    </div>
+    <div class="services__grid">
+      <article class="svc rv" style="--rvd:0ms">
+        <div class="svc__img"><img data-ph data-swap="svc-cuts" data-label="CUTS" data-w="900" data-h="675" data-tone="stone" alt="Precision haircut in progress" loading="lazy"></div>
+        <div class="svc__body">
+          <h3 class="h4">Cuts</h3>
+          <p>Precision, curls, and lived-in shapes that grow out right.</p>
+          <a class="tlink" href="/services">Explore <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="svc rv" style="--rvd:60ms">
+        <div class="svc__img"><img data-ph data-swap="svc-color" data-label="COLOR &amp; BLONDING" data-w="900" data-h="675" data-tone="clay" alt="Specialty blonding and color work" loading="lazy"></div>
+        <div class="svc__body">
+          <h3 class="h4">Color &amp; Blonding</h3>
+          <p>Balayage, foilayage, and correction by colorists who specialize in it.</p>
+          <a class="tlink" href="/services">Explore <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="svc rv" style="--rvd:120ms">
+        <div class="svc__img"><img data-ph data-swap="svc-extensions" data-label="EXTENSIONS" data-w="900" data-h="675" data-tone="taupe" alt="Hand-tied hair extensions, blended to disappear" loading="lazy"></div>
+        <div class="svc__body">
+          <h3 class="h4">Extensions</h3>
+          <p>Length and density, matched and blended to disappear.</p>
+          <a class="tlink" href="/services">Explore <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="svc rv" style="--rvd:180ms">
+        <div class="svc__img"><img data-ph data-swap="svc-bridal" data-label="BRIDAL — your new photo here" data-w="900" data-h="675" data-tone="brass" alt="Romantic bridal updo with soft face-framing pieces" loading="lazy"></div>
+        <div class="svc__body">
+          <h3 class="h4">Bridal</h3>
+          <p>In-salon or on location, for you and everyone standing beside you.</p>
+          <a class="tlink" href="/bridal">Explore <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="services__cta rv">
+      <a class="tlink" href="/services">See all services &amp; pricing <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §5 MEET THE TEAM ================= -->
+<section class="section team">
+  <div class="wrap">
+    <div class="team__head rv">
+      <span class="eyebrow">The Artists</span>
+      <h2 class="h2">Eight stylists. One standard.</h2>
+      <p class="team__body">Skilled artists having a good time while perfecting the craft &mdash; specialists in blonding, curls, corrective color, extensions, and bridal. Find the one who&rsquo;s right for your hair.</p>
+      <a class="tlink" href="/team">Meet the team <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+  <div class="team__row">
+    <figure class="artist rv" style="--rvd:0ms">
+      <img data-ph data-swap="artist-blanca" data-label="PORTRAIT — Blanca" data-w="800" data-h="1000" data-tone="clay" alt="Blanca, stylist at Salon 717" loading="lazy">
+      <figcaption class="artist__name"><span class="h4">Blanca</span><span>Corrective color &middot; Bridal</span></figcaption>
+    </figure>
+    <figure class="artist rv" style="--rvd:60ms">
+      <img data-ph data-swap="artist-colin" data-label="PORTRAIT — Colin" data-w="800" data-h="1000" data-tone="taupe" alt="Colin, stylist at Salon 717" loading="lazy">
+      <figcaption class="artist__name"><span class="h4">Colin</span><span>Editorial color</span></figcaption>
+    </figure>
+    <figure class="artist rv" style="--rvd:120ms">
+      <img data-ph data-swap="artist-sedona" data-label="PORTRAIT — Sedona" data-w="800" data-h="1000" data-tone="stone" alt="Sedona, stylist at Salon 717" loading="lazy">
+      <figcaption class="artist__name"><span class="h4">Sedona</span><span>Dimensional blondes</span></figcaption>
+    </figure>
+    <figure class="artist rv" style="--rvd:180ms">
+      <img data-ph data-swap="artist-kalyn" data-label="PORTRAIT — Kalyn" data-w="800" data-h="1000" data-tone="brass" alt="Kalyn, stylist at Salon 717" loading="lazy">
+      <figcaption class="artist__name"><span class="h4">Kalyn</span><span>Curly hair &middot; Diva Cut</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap team__cta rv">
+    <a class="btn btn--outline" href="/team">Meet all eight artists</a>
+  </div>
+</section>
+
+<!-- ================= §6 THE 717 STORY ================= -->
+<section class="section story">
+  <div class="wrap">
+    <div class="story__grid">
+      <div class="story__media rv">
+        <img data-ph data-swap="story-texture" data-label="TEXTURE — plants / interior detail" data-w="900" data-h="1125" data-tone="pine"
+             alt="" loading="lazy">
+      </div>
+      <div class="rv" style="--rvd:80ms">
+        <div class="story__numerals" aria-hidden="true">7&middot;1&middot;7</div>
+        <span class="eyebrow">Why 717</span>
+        <h2 class="h2">It isn&rsquo;t just an area code. It&rsquo;s a frequency.</h2>
+        <p class="story__body">Seven is the number of seekers &mdash; wisdom, inner knowing, guidance. Bookend it around a 1 &mdash; new beginnings, becoming, self &mdash; and you have a name that carries meaning whether you know it or not. We&rsquo;ve been in your corner since 2013, and we&rsquo;re not going anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §7 REVIEWS ================= -->
+<!-- PLACEHOLDER REVIEWS: replace quote + name with 3 real client reviews
+     (first name + neighborhood) and the real Google rating/count before launch. -->
+<section class="section reviews">
+  <div class="wrap">
+    <div class="reviews__head rv">
+      <span class="eyebrow">Kind Words</span>
+      <h2 class="h2">Come as you are. Leave better than you came.</h2>
+    </div>
+    <div class="reviews__grid">
+      <blockquote class="review rv" style="--rvd:0ms">
+        <div class="review__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review__quote">&ldquo;[Placeholder &mdash; paste a real client review about their color or blonding experience here.]&rdquo;</p>
+        <footer class="review__who">Client first name &middot; Neighborhood</footer>
+      </blockquote>
+      <blockquote class="review rv" style="--rvd:60ms">
+        <div class="review__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review__quote">&ldquo;[Placeholder &mdash; paste a real review about the atmosphere and feeling seen here.]&rdquo;</p>
+        <footer class="review__who">Client first name &middot; Neighborhood</footer>
+      </blockquote>
+      <blockquote class="review rv" style="--rvd:120ms">
+        <div class="review__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review__quote">&ldquo;[Placeholder &mdash; paste a real bridal or extensions review here.]&rdquo;</p>
+        <footer class="review__who">Client first name &middot; Neighborhood</footer>
+      </blockquote>
+    </div>
+    <p class="reviews__badge rv"><strong>&#9733; X.X</strong> &nbsp;from XXX Google reviews &nbsp;&mdash;&nbsp; replace with live rating</p>
+  </div>
+</section>
+
+<!-- ================= §8 FINAL CTA ================= -->
+<section class="section close">
+  <div class="wrap rv">
+    <h2 class="h2">Your chair is waiting.</h2>
+    <p class="close__hours">Tuesday&ndash;Friday 9&ndash;7, Saturday 9&ndash;5. 645 Harrisburg Avenue, Lancaster.</p>
+    <a class="btn btn--primary" href="https://salon717.glossgenius.com" target="_blank" rel="noopener">Book your appointment</a>
+    <span class="caption">Free, convenient parking &mdash; steps from downtown</span>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__logo" href="/">SALON <span class="sev">717</span></a>
+        <p class="footer__tag">Rooted in Lancaster. Elevated by love.</p>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/salon717" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/Salon717" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
+          <li><a href="/bridal">Bridal</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="https://salon717.glossgenius.com" target="_blank" rel="noopener">Book</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Visit Us</h5>
+        <address>
+          <span>645 Harrisburg Avenue<br>Lancaster, PA 17603</span>
+          <a href="tel:7176172360">717-617-2360</a>
+          <!-- Swap to salon.717@yahoo.com if hello@ isn't set up yet -->
+          <a href="mailto:hello@salon717.com">hello@salon717.com</a>
+          <span class="footer__hours">Tue&ndash;Fri 9am&ndash;7pm<br>Sat 9am&ndash;5pm<br>Sun &amp; Mon closed</span>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>&copy; Salon 717 &middot; Lancaster, PA</span>
+      <em>You belong here.</em>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= STICKY MOBILE BOOK BAR ================= -->
+<div class="bookbar">
+  <a class="btn btn--primary" href="https://salon717.glossgenius.com" target="_blank" rel="noopener">Book now</a>
+  <a class="bookbar__call" href="tel:7176172360" aria-label="Call Salon 717 at 717-617-2360">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  var root=document.querySelector('.s717');
+  if(!root)return;
+
+  /* ---------- placeholder image generator ----------
+     Any <img data-ph> gets an elegant palette-toned SVG placeholder.
+     To use a real photo: set src to the uploaded image URL and
+     remove the data-ph attribute. Nothing else changes. */
+  var tones={
+    pine:['#23342B','#182420'],
+    clay:['#C9A48B','#7E7263'],
+    taupe:['#7E7263','#4a4238'],
+    stone:['#E7DFD4','#C9A48B'],
+    brass:['#C69A5E','#A9793C']
+  };
+  document.querySelectorAll('.s717 img[data-ph]').forEach(function(img){
+    if(img.getAttribute('src'))return; // already swapped to a real photo
+    var w=+img.dataset.w||1200,h=+img.dataset.h||900;
+    var t=tones[img.dataset.tone]||tones.stone;
+    var label=(img.dataset.label||'image').replace(/&/g,'&amp;');
+    var light=(img.dataset.tone==='stone');
+    var txt=light?'#7E7263':'#F6F1EA';
+    var fs=Math.round(Math.min(w,h)/22);
+    var svg="<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"' viewBox='0 0 "+w+" "+h+"'>"+
+      "<defs><linearGradient id='g' x1='0' y1='0' x2='0.8' y2='1'>"+
+      "<stop offset='0' stop-color='"+t[0]+"'/><stop offset='1' stop-color='"+t[1]+"'/></linearGradient></defs>"+
+      "<rect width='"+w+"' height='"+h+"' fill='url(#g)'/>"+
+      "<circle cx='"+(w*0.78)+"' cy='"+(h*0.24)+"' r='"+(Math.min(w,h)*0.3)+"' fill='"+t[0]+"' opacity='0.35'/>"+
+      "<rect x='"+(w*0.06)+"' y='"+(h*0.06)+"' width='"+(w*0.88)+"' height='"+(h*0.88)+"' fill='none' stroke='"+txt+"' stroke-opacity='0.35' stroke-width='2' stroke-dasharray='10 8'/>"+
+      "<text x='50%' y='50%' text-anchor='middle' dominant-baseline='middle' fill='"+txt+"' fill-opacity='0.9' font-family='Georgia,serif' font-style='italic' font-size='"+fs+"'>"+label+"</text>"+
+      "</svg>";
+    img.src='data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+    img.width=w;img.height=h;
+  });
+
+  /* ---------- nav scroll state ---------- */
+  var nav=document.getElementById('s717-nav');
+  function onScroll(){nav.classList.toggle('is-scrolled',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var burger=document.getElementById('s717-burger');
+  var menu=document.getElementById('s717-menu');
+  function setMenu(open){
+    root.classList.toggle('menu-open',open);
+    burger.setAttribute('aria-expanded',open);
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    menu.setAttribute('aria-hidden',!open);
+    document.documentElement.style.overflow=open?'hidden':'';
+  }
+  burger.addEventListener('click',function(){setMenu(!root.classList.contains('menu-open'));});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('menu-open'))setMenu(false);});
+
+  /* ---------- scroll reveals (one-time, 15% in view) ---------- */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealed=document.querySelectorAll('.s717 .rv');
+  if(reduce||!('IntersectionObserver'in window)){
+    revealed.forEach(function(el){el.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:0.15});
+    revealed.forEach(function(el){io.observe(el);});
+  }
+
+  /* ---------- before/after slider ---------- */
+  var ba=document.getElementById('s717-ba');
+  if(ba){
+    var range=ba.querySelector('.ba__range');
+    function setPos(){ba.style.setProperty('--pos',range.value+'%');}
+    range.addEventListener('input',setPos);
+    setPos();
+  }
+})();
+</script>
+
+</div>
+<!-- ============ END SALON 717 HOMEPAGE CODE BLOCK ============ -->

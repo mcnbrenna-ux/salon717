@@ -1,0 +1,35 @@
+<!-- ============================================================
+  SALON 717 — HEADER CODE INJECTION
+  Paste into: Settings → Advanced → Code Injection → HEADER
+  (Requires Squarespace Business plan or higher.)
+
+  What this does:
+  1. Loads the two brand fonts (Fraunces + Hanken Grotesk).
+  2. On the HOMEPAGE ONLY, hides Squarespace's default header/footer
+     and removes default page padding so the custom code block runs
+     full-bleed edge to edge. Interior pages are untouched.
+============================================================ -->
+
+<!-- Brand fonts: Fraunces (editorial serif) + Hanken Grotesk (text) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* Homepage only: let the custom code block own the whole page.
+     Squarespace 7.1 adds .homepage to <body> on the site's home page. */
+  body.homepage #header,
+  body.homepage footer.sections,
+  body.homepage #footer-sections{ display:none !important; }
+
+  body.homepage #page .page-section,
+  body.homepage .content-wrapper,
+  body.homepage article section .content-wrapper{ padding:0 !important; }
+
+  body.homepage .page-section > .section-border,
+  body.homepage .page-section > .section-background{ background:#F6F1EA !important; }
+
+  body.homepage .sqs-block-code{ margin:0; padding:0; }
+  body.homepage .sqs-block{ padding:0 !important; }
+  body.homepage .fluid-engine{ display:block !important; }
+</style>
