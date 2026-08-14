@@ -13,21 +13,23 @@
 <style>
 /* ==========================================================
    SALON 717 DESIGN SYSTEM — scoped under .s717
+   Monochrome edition: black/white editorial (token names kept
+   from the PRD; values swapped to the mono palette).
    ========================================================== */
 .s717{
-  --porcelain:#F6F1EA;
-  --pine:#23342B;
-  --pine-deep:#182420;
-  --ink:#1C1A17;
-  --brass:#A9793C;
-  --brass-soft:#C69A5E;
-  --clay:#C9A48B;
-  --stone:#E7DFD4;
-  --sand:#D8CCBB;
-  --taupe:#7E7263;
+  --porcelain:#F8F7F5;
+  --pine:#1B1A18;
+  --pine-deep:#0C0B0A;
+  --ink:#141312;
+  --brass:#57534E;
+  --brass-soft:#B5B0A8;
+  --clay:#A6A199;
+  --stone:#ECEAE6;
+  --sand:#DBD8D3;
+  --taupe:#6E6A64;
   --sage:#4E7A5E;
   --rust:#A8452E;
-  --white-text:#F6F1EA;
+  --white-text:#F8F7F5;
 
   --font-display:"Fraunces","Canela",Georgia,"Times New Roman",serif;
   --font-text:"Hanken Grotesk","Söhne","Helvetica Neue",Arial,sans-serif;
@@ -184,7 +186,7 @@
 .s717 .hero__media img{width:100%;height:100%;object-fit:cover;}
 .s717 .hero__scrim{
   position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(24,36,32,0.78) 0%,rgba(24,36,32,0.45) 34%,rgba(24,36,32,0) 68%);
+  background:linear-gradient(to top,rgba(12,11,10,0.78) 0%,rgba(12,11,10,0.45) 34%,rgba(12,11,10,0) 68%);
 }
 .s717 .hero__inner{
   position:relative;width:100%;max-width:1440px;margin:0 auto;
@@ -229,7 +231,7 @@
 .s717 .work__tile:hover img{transform:scale(1.03);}
 .s717 .work__tag{
   position:absolute;left:0;bottom:0;right:0;
-  background:rgba(24,36,32,0.82);color:var(--white-text);
+  background:rgba(12,11,10,0.82);color:var(--white-text);
   font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
   padding:10px 16px;
   transform:translateY(100%);transition:transform 200ms ease;
@@ -267,7 +269,7 @@
 .s717 .ba__label{
   position:absolute;top:16px;font-size:12px;font-weight:600;letter-spacing:0.1em;
   text-transform:uppercase;color:var(--white-text);
-  background:rgba(24,36,32,0.72);padding:6px 12px;pointer-events:none;
+  background:rgba(12,11,10,0.72);padding:6px 12px;pointer-events:none;
 }
 .s717 .ba__label--before{left:16px;}
 .s717 .ba__label--after{right:16px;}
@@ -313,7 +315,7 @@
 .s717 .artist__name{
   position:absolute;left:0;right:0;bottom:0;
   padding:48px 20px 18px;
-  background:linear-gradient(to top,rgba(24,36,32,0.75),rgba(24,36,32,0));
+  background:linear-gradient(to top,rgba(12,11,10,0.75),rgba(12,11,10,0));
   color:var(--white-text);
 }
 .s717 .artist__name .h4{color:var(--white-text);margin-bottom:2px;}
@@ -345,7 +347,7 @@
 .s717 .review{
   background:var(--pine-deep);padding:40px 32px;
   display:flex;flex-direction:column;gap:20px;
-  border-top:1px solid rgba(169,121,60,0.45);
+  border-top:1px solid rgba(181,176,168,0.45);
 }
 .s717 .review__stars{color:var(--brass-soft);letter-spacing:4px;font-size:16px;}
 .s717 .review__quote{
@@ -404,7 +406,7 @@
 .s717 .footer address a:hover{color:var(--brass-soft);}
 .s717 .footer__hours{color:var(--clay);font-size:15px;line-height:1.7;}
 .s717 .footer__bar{
-  border-top:1px solid rgba(169,121,60,0.4);
+  border-top:1px solid rgba(181,176,168,0.4);
   padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;
   font-size:14px;color:var(--clay);
 }
@@ -787,11 +789,11 @@
      To use a real photo: set src to the uploaded image URL and
      remove the data-ph attribute. Nothing else changes. */
   var tones={
-    pine:['#23342B','#182420'],
-    clay:['#C9A48B','#7E7263'],
-    taupe:['#7E7263','#4a4238'],
-    stone:['#E7DFD4','#C9A48B'],
-    brass:['#C69A5E','#A9793C']
+    pine:['#1B1A18','#0C0B0A'],
+    clay:['#A6A199','#6E6A64'],
+    taupe:['#6E6A64','#4a4238'],
+    stone:['#ECEAE6','#A6A199'],
+    brass:['#B5B0A8','#57534E']
   };
   document.querySelectorAll('.s717 img[data-ph]').forEach(function(img){
     if(img.getAttribute('src'))return; // already swapped to a real photo
@@ -799,7 +801,7 @@
     var t=tones[img.dataset.tone]||tones.stone;
     var label=(img.dataset.label||'image').replace(/&/g,'&amp;');
     var light=(img.dataset.tone==='stone');
-    var txt=light?'#7E7263':'#F6F1EA';
+    var txt=light?'#6E6A64':'#F8F7F5';
     var fs=Math.round(Math.min(w,h)/22);
     var svg="<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"' viewBox='0 0 "+w+" "+h+"'>"+
       "<defs><linearGradient id='g' x1='0' y1='0' x2='0.8' y2='1'>"+

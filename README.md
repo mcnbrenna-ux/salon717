@@ -1,8 +1,13 @@
 # Salon 717 — Homepage Redesign (Squarespace Custom Code)
 
-Custom-coded homepage for [salon717.com](https://www.salon717.com), built to the Redesign PRD:
-elevated editorial, warm and rooted — Fraunces + Hanken Grotesk, porcelain/pine/brass palette,
+Custom-coded homepage for [salon717.com](https://www.salon717.com), built to the Redesign PRD's
+layout, copy, and interactions with a **monochrome black/white editorial palette** (the client's
+preferred vibe from the current site) — Fraunces + Hanken Grotesk, warm paper white + near-black ink,
 and the full 8-section narrative (promise → proof of work → services → team → story → reviews → book).
+
+> Note: CSS token *names* (`--pine`, `--brass`, `--clay`…) are kept from the PRD so the code maps
+> to the spec, but their *values* are monochrome. The PRD's original botanical palette lives in git
+> history (commit `aa1d4cd`) if the client ever wants to compare.
 
 ## What's in this repo
 
@@ -66,7 +71,7 @@ The rest of the new bridal photo set is destined for the `/bridal` page (next bu
 
 ## Design system quick reference
 
-- **Palette:** porcelain `#F6F1EA` · pine `#23342B` · brass `#A9793C` · clay `#C9A48B` · stone `#E7DFD4` · ink `#1C1A17`
+- **Palette (monochrome):** paper `#F8F7F5` · charcoal `#1B1A18` · true black `#0C0B0A` · ink `#141312` · graphite accent `#57534E` · silver `#B5B0A8` · light gray `#ECEAE6`
 - **Type:** Fraunces (display, 600/500) · Hanken Grotesk (text, 400/500/600); 64/48/32/24px scale desktop
 - **Motion:** 500ms fade-up scroll reveals, 200ms hover transitions, 12s hero Ken Burns — all disabled under `prefers-reduced-motion`
 - **A11y:** WCAG AA contrast pairs, skip link, keyboard-operable before/after slider (arrow keys), 44px touch targets, semantic landmarks
