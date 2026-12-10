@@ -7,9 +7,10 @@
      (Body text is Helvetica Neue — a system font, nothing to load.)
      If the interior code blocks already load this font site-wide,
      you can skip the <link> tags.
-  2. HOMEPAGE ONLY: removes Squarespace's section padding and paints
-     the section black so the code block's cream sheets sit on the
-     black page exactly like Our Team / Services / Bridal.
+  2. Only on the page holding the new code block: removes Squarespace's
+     section padding and empty height, and paints it black so the cream
+     sheets sit on the black page like Our Team / Services / Bridal.
+     Safe to install before the new page is set as the homepage.
      The native header and footer stay ON — same chrome as every page.
 ============================================================ -->
 
@@ -18,21 +19,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 <style>
-  body.homepage #page .page-section,
-  body.homepage .content-wrapper,
-  body.homepage article section .content-wrapper{ padding:0 !important; }
+  /* Everything below targets ONLY the section that contains the new
+     homepage code block (#s717-home). Other pages, and an old homepage
+     still in place, are never touched. */
+  .page-section:has(#s717-home),
+  .page-section:has(#s717-home) .content-wrapper,
+  .page-section:has(#s717-home) .content{
+    padding:0 !important; min-height:0 !important; max-width:none !important;
+  }
+  .page-section:has(#s717-home) > .section-border,
+  .page-section:has(#s717-home) > .section-background{ background:#000 !important; }
 
-  body.homepage .page-section > .section-border,
-  body.homepage .page-section > .section-background{ background:#000 !important; }
-
-  body.homepage .sqs-block-code,
-  body.homepage .sqs-block{ margin:0; padding:0 !important; }
-  body.homepage .fluid-engine{ display:block !important; }
-
-  /* no leftover empty height from Squarespace's section settings */
-  body.homepage .page-section{ min-height:0 !important; }
-  body.homepage .fe-block{ height:auto !important; }
+  /* Fluid Engine: drop its fixed grid rows so the section is exactly as
+     tall as the code (this is what leaves a big empty block otherwise). */
+  .page-section:has(#s717-home) .fluid-engine{ display:block !important; height:auto !important; }
+  .page-section:has(#s717-home) .fe-block{ grid-area:auto !important; height:auto !important; }
+  .page-section:has(#s717-home) .sqs-block{ margin:0 !important; padding:0 !important; height:auto !important; }
 
   /* phones: room under the footer for the sticky Book bar */
-  @media (max-width:767px){ body.homepage{ padding-bottom:72px; } }
+  @media (max-width:767px){ body:has(#s717-home){ padding-bottom:72px; } }
 </style>
