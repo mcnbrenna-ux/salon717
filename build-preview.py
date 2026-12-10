@@ -41,7 +41,7 @@ page = f"""<!doctype html>
   .pv-foot a{{color:#A09890;text-decoration:none;display:block;}}
   .pv-foot img{{height:36px;margin-bottom:12px;}}
   .pv-foot .bar{{max-width:900px;margin:48px auto 0;border-top:1px solid #2a2a2a;padding-top:20px;text-align:center;font-size:11px;}}
-  @media (max-width:767px){{.pv-head nav{{display:none;}}.pv-head{{padding:0 20px;}}
+  @media (max-width:767px){{body{{padding-bottom:72px;}}.pv-head nav{{display:none;}}.pv-head{{padding:0 20px;}}
     .pv-foot .in{{grid-template-columns:1fr;}}}}
 </style>
 </head>

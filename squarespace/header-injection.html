@@ -28,4 +28,11 @@
   body.homepage .sqs-block-code,
   body.homepage .sqs-block{ margin:0; padding:0 !important; }
   body.homepage .fluid-engine{ display:block !important; }
+
+  /* no leftover empty height from Squarespace's section settings */
+  body.homepage .page-section{ min-height:0 !important; }
+  body.homepage .fe-block{ height:auto !important; }
+
+  /* phones: room under the footer for the sticky Book bar */
+  @media (max-width:767px){ body.homepage{ padding-bottom:72px; } }
 </style>
