@@ -36,7 +36,7 @@ homepage, Our Team, and Bridal pages use, so nothing needs swapping. To change a
 ## Keep in sync
 
 - **Menu prices** copy `/services` and `/bridal` (as of Dec 2026). Update both together.
-- **Team row** shows 6 of 11. Swap any `<figure>` to feature different stylists.
+- **Team** shows everyone (11), in Our Team page order: 6 per row on desktop, 4 on tablet, a swipe row on phones. Add or remove a `<figure>` when the team changes.
 - **Reviews** are switched off (commented out in the code block). Turn them on once there are
   three real quotes. Never launch placeholder reviews.
 

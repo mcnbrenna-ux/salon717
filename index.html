@@ -187,7 +187,8 @@
 /* ==========================================================
    5 · MEET OUR TEAM — Our Team page cards, one row
    ========================================================== */
-.s717-home .team{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+.s717-home .team{display:flex;flex-wrap:wrap;justify-content:center;gap:32px 14px;}
+.s717-home .team figure{flex:0 0 calc((100% - 5 * 14px) / 6);}
 .s717-home .team .ph{aspect-ratio:3/4;}
 .s717-home .team figcaption{
   margin-top:12px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
@@ -231,7 +232,7 @@
 @media (max-width:1023px){
   .s717-home{--sheet-pad:48px;}
   .s717-home .split,.s717-home .why{grid-template-columns:1fr;gap:48px;}
-  .s717-home .team{grid-template-columns:repeat(3,1fr);row-gap:28px;}
+  .s717-home .team figure{flex-basis:calc((100% - 3 * 14px) / 4);}
 }
 @media (max-width:767px){
   .s717-home{--sheet-pad:24px;--sec:64px;padding:0;font-size:15px;}
@@ -247,7 +248,7 @@
   .s717-home .grid__foot{flex-direction:column;text-align:center;}
   .s717-home .gap{padding:72px 24px;}
   .s717-home .gap blockquote{font-size:23px;}
-  .s717-home .team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--sheet-pad);gap:12px;margin:0 calc(var(--sheet-pad) * -1);padding:0 var(--sheet-pad) 8px;}
+  .s717-home .team{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--sheet-pad);gap:12px;margin:0 calc(var(--sheet-pad) * -1);padding:0 var(--sheet-pad) 8px;}
   .s717-home .team figure{flex:0 0 42%;scroll-snap-align:start;}
   .s717-home .panel{padding:44px 16px 36px;}
   .s717-home .panel__num{font-size:60px;}
@@ -387,7 +388,7 @@
 <!-- ======================= SHEET TWO ======================= -->
 <div class="sheet">
 
-  <!-- 5 · MEET OUR TEAM (portraits are the Our Team page's own) -->
+  <!-- 5 · MEET OUR TEAM — everyone, in Our Team page order. Add/remove a <figure> as the team changes. -->
   <section class="sec">
     <div class="head center rv">
       <span class="eyebrow">The People</span>
@@ -400,11 +401,16 @@
       <figure class="rv" style="--d:50ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/37e272b5-9cbe-4e47-98d8-fdc0e4dd139a/Blanca.jpg" alt="Blanca, stylist"></div><figcaption>Blanca</figcaption></figure>
       <figure class="rv" style="--d:100ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/ff844b02-5224-42f7-9ef4-e2ebec4c7aa3/Colin.jpg" alt="Colin, stylist"></div><figcaption>Colin</figcaption></figure>
       <figure class="rv" style="--d:150ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/587b95bc-36f6-49bf-9e9b-ba148eb89704/Sedona.jpg" alt="Sedona, stylist"></div><figcaption>Sedona</figcaption></figure>
-      <figure class="rv" style="--d:200ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/c556b58e-b561-4481-81be-f301db77ef6e/Kaylyn.jpg" alt="Kalyn, stylist"></div><figcaption>Kalyn</figcaption></figure>
-      <figure class="rv" style="--d:250ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/3de8a946-0ae5-4498-9c74-e28f76884782/Alanna.jpeg" alt="Alanna, stylist"></div><figcaption>Alanna</figcaption></figure>
+      <figure class="rv" style="--d:200ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/c49ea1e3-3fa3-4016-991f-7465e6dc8864/Kendl.jpg" alt="Kendl, stylist"></div><figcaption>Kendl</figcaption></figure>
+      <figure class="rv" style="--d:250ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/c556b58e-b561-4481-81be-f301db77ef6e/Kaylyn.jpg" alt="Kalyn, stylist"></div><figcaption>Kalyn</figcaption></figure>
+      <figure class="rv"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/3de8a946-0ae5-4498-9c74-e28f76884782/Alanna.jpeg" alt="Alanna, stylist"></div><figcaption>Alanna</figcaption></figure>
+      <figure class="rv" style="--d:50ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/a60da60e-81df-447e-bdb6-1653f24eaa65/Devin.jpeg" alt="Devin, stylist"></div><figcaption>Devin</figcaption></figure>
+      <figure class="rv" style="--d:100ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/69e37dff-c632-4060-b1a8-bb73ffa741a2/Cassidy.jpeg" alt="Cassidy, stylist"></div><figcaption>Cassidy</figcaption></figure>
+      <figure class="rv" style="--d:150ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/ec564e02-030a-4476-9cdd-56515f93371f/calli.png?content-type=image%2Fpng" alt="Cali, stylist"></div><figcaption>Cali</figcaption></figure>
+      <figure class="rv" style="--d:200ms"><div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/59cd2506c027d82e511241da/9a993041-459b-484a-aaf0-689b2f848fd9/courtney.png?content-type=image%2Fpng" alt="Courtney, stylist"></div><figcaption>Courtney</figcaption></figure>
     </div>
     <div class="team__foot rv">
-      <a class="btn" href="/our-team">Meet all eleven</a>
+      <a class="btn" href="/our-team">Get to know us</a>
     </div>
   </section>
 
